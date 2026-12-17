@@ -2,7 +2,7 @@
 
 SOC, threat hunting, malware analysis and SOAR automation. Personal portfolio styled as a live Figma canvas.
 
-**[Resume (PDF)](assets/resume.pdf)** · [LinkedIn](https://www.linkedin.com/in/anandhu-s) · [TaskBakeAI](https://taskbakeai.com) · anandhudj2231@gmail.com
+**[Resume (PDF)](assets/resume.pdf)** · [LinkedIn](https://www.linkedin.com/in/anandhu-s) · [TaskBakeAI](https://taskbakeai.com) · anandhus2231@gmail.com
 
 ## Files
 - `index.html`: the whole site (HTML, CSS, JS)
