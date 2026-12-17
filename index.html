@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anandhu S | Security Engineer</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="claude:search" content="Portfolio website of Anandhu S, a security engineer in SOC, threat hunting, malware analysis and SOAR. Styled as a live Figma canvas with drifting collaborator cursors, selection boxes and a bottom toolbar.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -78,6 +79,9 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 @media(max-width:900px){.hero,.two,.three{grid-template-columns:1fr}.hero{padding-top:24vw}.pill{display:none}.stats{display:flex;gap:16px;flex-wrap:wrap}.cur.extra{display:none}section{padding:64px 0}}
 @media(max-width:420px){.status,#count{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick>div{animation:none}.sel.on::after{animation:none}.cur,.drag-box{display:none}}
+.logo{flex:none;display:block}.logo img{display:block;height:46px;width:auto;filter:drop-shadow(0 0 6px #ff4d0088);transition:transform .3s}.logo:hover img{transform:scale(1.1)}
+.pl{width:min(36vw,150px);margin:auto;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{filter:drop-shadow(0 0 18px #ff4d00)}}
 /* preloader */
 #pre{position:fixed;inset:0;z-index:100;background:var(--bg) radial-gradient(#222 1px,transparent 1px) 0 0/28px 28px;display:grid;place-content:center;gap:22px;text-align:center;animation:bye 0s 8s forwards;transition:clip-path .9s cubic-bezier(.8,0,.15,1);clip-path:inset(0)}
 #pre.out{clip-path:inset(0 0 100% 0)}
@@ -97,12 +101,12 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<div id="pre" role="status" aria-label="Loading portfolio"><div class="m mut">Agents are preparing the canvas</div>
+<div id="pre" role="status" aria-label="Loading portfolio"><img class="pl" src="assets/logo.png" alt=""><div class="m mut">Agents are preparing the canvas</div>
 <div id="frame" class="d" aria-hidden="true"></div><div id="bar"><b></b></div>
 <div class="m"><span id="pct" class="o">0%</span> <span id="log"></span></div><button class="btn" id="skip">SKIP</button></div>
 <noscript><style>#pre{display:none}.mark i{opacity:1!important}</style></noscript>
 <div id="glow" aria-hidden="true"></div>
-<nav><div class="w"><a href="#home" class="mono d" aria-label="Home">AS</a>
+<nav><div class="w"><a href="#home" class="logo" aria-label="Home"><img src="assets/logo.png" alt="AS logo"></a>
 <div class="pill"><a href="#home">Home</a><a href="#work">Work</a><a href="#arsenal">Arsenal</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div class="m status">Open to global roles</div></div></nav>
 
