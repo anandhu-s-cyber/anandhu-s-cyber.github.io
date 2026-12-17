@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anandhu S | Security Engineer</title>
+<meta name="claude:search" content="Portfolio website of Anandhu S, a security engineer in SOC, threat hunting, malware analysis and SOAR. Styled as a live Figma canvas with drifting collaborator cursors, selection boxes and a bottom toolbar.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080808;--card:#111;--line:#1E1E1E;--fg:#fff;--mut:#A3A3A3;--o:#FF4D00;--b:#3B82F6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+h1,h2,h3,.d{font-family:Anton,Oswald,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:-.005em}
+.m,.tags span{font:500 11px/1.6 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+.o{color:var(--o)}.mut{color:var(--mut)}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(46px,8vw,104px)}h2 span{display:block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#080808ee;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:25}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:66px;gap:8px}
+.mono{width:40px;height:40px;flex:none;border-radius:50%;background:var(--o);color:#000;display:grid;place-items:center}
+.pill{display:flex;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:4px}
+.pill a{padding:3px 12px;border-radius:99px;font-size:13px}.pill a:hover{background:var(--line)}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#10B981;margin-right:7px}
+#home{position:relative;border:0;padding:48px 0 72px;overflow:hidden}
+.mark{position:absolute;top:2%;left:0;width:100%;text-align:center;font-size:25.5vw;color:var(--o);white-space:nowrap;pointer-events:none;user-select:none}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr 1fr auto;gap:28px;align-items:end;padding-top:14vw}
+h1{font-size:clamp(68px,9.5vw,132px);text-shadow:0 2px 24px #000}
+.sub{font-size:clamp(22px,2.4vw,32px);margin:10px 0 14px}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--fg);border-radius:6px;font-weight:700;font-size:13px;background:none;color:var(--fg);cursor:pointer}
+.btn.p{background:var(--o);border-color:var(--o);color:#000}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.photo{aspect-ratio:4/5;position:relative;display:grid;place-items:end center;text-align:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:grayscale(1) contrast(1.12)}
+.photo svg{width:100%;height:100%;fill:#242424}.photo p{position:absolute;bottom:16px}
+.stats b{display:block;font:400 52px/1.1 Anton,Impact,sans-serif;color:var(--o)}.stats div{margin-bottom:22px;max-width:170px}
+.sel{position:relative;outline:1px solid transparent;transition:outline-color .15s}
+.sel::before{content:attr(data-f);position:absolute;left:-1px;bottom:100%;background:var(--b);color:#000;font:500 10px/1.7 'JetBrains Mono',monospace;padding:0 6px;opacity:0;pointer-events:none;white-space:nowrap;z-index:3}
+.sel::after{content:"";position:absolute;inset:-4px;pointer-events:none;opacity:0;--h:linear-gradient(var(--fg),var(--fg));background:var(--h) 0 0,var(--h) 100% 0,var(--h) 0 100%,var(--h) 100% 100%;background-size:7px 7px;background-repeat:no-repeat}
+.sel:hover,.sel.on{outline-color:var(--b)}.sel:hover::before,.sel:hover::after,.sel.on::before,.sel.on::after{opacity:1}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:56px}
+.head .stats{display:flex;gap:32px}.head .stats div{margin:0}
+.grid{display:grid;gap:24px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1.3fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);padding:28px}
+.card .n{font-size:88px;color:var(--o);line-height:1}
+.card h3{font-size:30px;margin:14px 0 6px}
+ul{padding-left:18px;margin:16px 0;color:#d4d4d4;font-size:14px}li{margin-bottom:8px}li::marker{color:var(--o)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{border:1px solid #333;padding:2px 8px;border-radius:4px}
+.tick{overflow:hidden;white-space:nowrap;background:var(--o);color:#000;padding:12px 0;font-size:26px}
+.tick>div{display:flex;width:max-content;animation:t 60s linear infinite;will-change:transform}.tick span{flex:none}.tick:hover div{animation-play-state:paused}
+@keyframes t{to{transform:translate3d(-50%,0,0)}}
+.sel.on::after{animation:pulse .5s ease-out}
+@keyframes pulse{50%{background-size:11px 11px}}
+.role{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 8px;border-bottom:1px solid var(--line)}
+.role b{font:400 24px Anton,Impact,sans-serif;color:var(--o)}
+.big{font-size:clamp(120px,18vw,230px);color:var(--o);line-height:1.05}
+dl div{padding:13px 8px;border-bottom:1px solid var(--line)}dt{color:var(--o)}dd{font-size:14px}
+.man{background:var(--o);color:#000;padding:28px;font-size:clamp(34px,3.4vw,46px);line-height:1.12}
+.links>*{display:flex;align-items:center;gap:12px;width:100%;padding:16px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.links svg{width:20px;flex:none;fill:none;stroke:var(--o);stroke-width:2}
+.cur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}
+.drag-box{position:fixed;z-index:19;pointer-events:none;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.sel:focus-visible{outline:2px solid var(--b)}
+#count{display:inline-block;min-width:13ch;text-align:left}#ok{margin-left:auto;min-width:9ch;text-align:right}
+body.hand.drag{cursor:grabbing}
+.cur svg{display:block;width:18px;fill:var(--c);stroke:#fff}
+.cur span{display:inline-block;margin-left:13px;background:var(--c);color:#000;border-radius:99px;padding:0 9px;font:700 11px/1.8 Inter,sans-serif}
+.dock{position:fixed;z-index:35;left:50%;transform:translateX(-50%);bottom:14px;margin-bottom:env(safe-area-inset-bottom,0px);display:flex;gap:6px;align-items:center;padding:6px;border-radius:99px;background:#181818cc;backdrop-filter:blur(14px);border:1px solid #333;white-space:nowrap}
+.dock button,.dock a{border:0;background:none;color:var(--fg);padding:8px 12px;border-radius:99px;cursor:pointer;font:700 12px Inter,sans-serif}
+.dock [aria-pressed=true]{background:var(--b);color:#000}.dock a{background:var(--o);color:#000}
+body.hand{cursor:grab;user-select:none}
+footer{padding:96px 0 130px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.two,.three{grid-template-columns:1fr}.hero{padding-top:24vw}.pill{display:none}.stats{display:flex;gap:16px;flex-wrap:wrap}.cur.extra{display:none}section{padding:64px 0}}
+@media(max-width:420px){.status,#count{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick>div{animation:none}.sel.on::after{animation:none}.cur,.drag-box{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="#home" class="mono d" aria-label="Home">AS</a>
+<div class="pill"><a href="#home">Home</a><a href="#work">Work</a><a href="#arsenal">Arsenal</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div class="m status">Open to global roles</div></div></nav>
+
+<main>
+<section id="home"><div class="mark d" aria-hidden="true">SECURITY</div>
+<div class="w hero">
+<div><p style="font:italic 24px Georgia,serif">Hello, I’m</p><h1>Anandhu S.</h1>
+<h3 class="sub o">Security Engineer &amp; Threat Hunter</h3>
+<p>I build and sharpen the detections that catch real attacks. 3+ years across SOC operations, threat hunting, malware analysis, and SOAR automation at EY &amp; RSA Security.</p>
+<div class="row"><a class="btn p" href="#work">VIEW WORK →</a><a class="btn" id="resume" target="_blank" rel="noopener">RESUME</a></div>
+<p class="m mut">Based in Bengaluru, India • M.Tech Cybersecurity (CEH, SC-200)</p></div>
+<div class="photo sel on" data-f="Frame 00 // Portrait" id="photo">
+<svg viewBox="0 0 400 500" aria-hidden="true"><circle cx="200" cy="160" r="90"/><path d="M40 500c0-150 70-225 160-225s160 75 160 225z"/></svg>
+<p class="m mut">Portrait slot: transparent PNG, 4:5</p></div>
+<div class="stats">
+<div class="sel" data-f="Metric 01"><b>30%</b><span class="m mut">Faster IR via SOAR</span></div>
+<div class="sel" data-f="Metric 02"><b>03+</b><span class="m mut">Years in SOC &amp; threat intel</span></div>
+<div class="sel" data-f="Metric 03"><b>01%</b><span class="m mut">Top rank on TryHackMe</span></div></div>
+</div></section>
+
+<section id="work"><div class="w">
+<div class="head"><div><p class="m o">Selected work</p><h2><span>Detections</span><span class="o">That ship.</span></h2></div>
+<div class="stats"><div><b>30%</b><span class="m mut">IR time cut</span></div><div><b>04</b><span class="m mut">Core domains</span></div><div><b>02</b><span class="m mut">Industry awards</span></div></div></div>
+<div class="grid two" id="cards"></div></div></section>
+
+<div class="tick d" aria-label="Splunk, Cortex XDR, MITRE ATT&CK, Ghidra, YARA, KQL, Sentinel, Wireshark, Burp Suite, AWS GuardDuty"><div id="tick" aria-hidden="true"></div></div>
+
+<section id="about"><div class="w grid two">
+<div><h2><span>Built fast.</span><span class="o">Hunted real.</span></h2><div class="big d">3+</div><p class="m">Years defending enterprise &amp; banking infrastructure</p></div>
+<div id="roles"></div></div></section>
+
+<section id="arsenal"><div class="w">
+<h2><span>Not just alerts.</span><span class="o">Detections that catch.</span></h2>
+<div class="grid two" style="margin:28px 0 56px" >
+<p>Raw telemetry is only the start. I correlate SIEM, EDR/XDR, firewall and network signals, then follow the evidence until I know what the attacker actually did.</p>
+<p>Reverse-engineered malware behaviour and threat hunts become YARA rules and SIEM use-cases mapped to MITRE ATT&amp;CK: high signal, low noise, and repeatable.</p></div>
+<div class="grid three">
+<div class="card sel" data-f="Bento // Education"><h3>M.Tech in Cybersecurity</h3><p class="mut">Amrita Vishwa Vidyapeetham, 2022–2024</p><h3>B.Tech in ECE</h3><p class="mut">College of Engineering, Perumon, 2017–2021</p><h3>Certifications &amp; honors</h3><ul><li>CEH</li><li>Microsoft SC-200</li><li>Collaboration Extraordinaire (EY, 2026)</li><li>Security Rockstar Award (RSA, 2024)</li><li>IEEE Published Author (Blockchain Attack Classification)</li></ul></div>
+<dl class="card sel" data-f="Bento // Arsenal" id="kit"></dl>
+<div class="man d sel" data-f="Bento // Manifesto">“Don’t just watch the dashboard. Reverse the payload, map the TTP, and ship the rule that stops it cold.”</div>
+</div></div></section>
+</main>
+
+<footer id="contact"><div class="w grid three">
+<div><p class="m o">Contact</p><h2><span>Let’s work</span><span class="o">Together.</span></h2><p style="margin:20px 0">Open to detection engineering, threat research, and security engineering roles at product companies and global startups.</p><a class="btn p" href="mailto:anandhudj2231@gmail.com">EMAIL ME →</a></div>
+<div class="links" style="align-self:center">
+<button id="copy"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>anandhudj2231@gmail.com</span><span class="m o" id="ok" aria-live="polite">Copy</span></button>
+<a href="https://www.linkedin.com/in/anandhu-s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 10v7M8 7v.5M12 17v-7m0 3c1-4 5-4 5 0v4"/></svg>linkedin.com/in/anandhu-s</a>
+<a href="https://taskbakeai.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg>taskbakeai.com</a></div>
+<div style="position:relative;min-height:300px;align-self:center"><h2 style="padding-top:70px"><span>Ship it</span><span class="o">For real.</span></h2></div>
+</div></footer>
+
+<div class="dock" role="toolbar" aria-label="Canvas tools">
+<button id="bp" aria-pressed="true">↖ Select</button><button id="bh" aria-pressed="false">✋ Hand</button>
+<button id="agents" title="Show or hide cursors"><span style="color:#10B981">●</span> <span id="count">4 AGENTS LIVE</span><span class="m"> ⇄</span></button>
+<a href="#contact">HIRE / CONTACT</a></div>
+
+<script>
+// Add your files here, e.g. 'anandhu.png' or a data: URI
+const PHOTO='assets/portrait.png', RESUME='assets/resume.pdf';
+const $=s=>document.querySelector(s);
+if(PHOTO){$('#photo').innerHTML='<img alt="Portrait of Anandhu S" src="'+PHOTO+'">'}
+$('#resume').href=RESUME||'https://www.linkedin.com/in/anandhu-s';
+const work=[
+['SOAR Triage & IR Automation','EY • Associate Consultant - Cybersecurity','Detection_Engine',['Orchestrated automated response workflows via SOAR integration, cutting incident response time by 30%.','Correlated multi-source telemetry across Splunk SIEM, Cortex XDR, Microsoft Defender, firewalls, IPS, DAM, and NBAD.','Isolated compromised endpoints and streamlined regulatory compliance documentation across banking infrastructures.'],'Splunk,Cortex XSOAR,Cortex XDR,Defender,SOAR'],
+['Malware Reverse Engineering & YARA','EY • Senior Analyst - Cybersecurity','Malware_Lab',['Performed static and dynamic analysis on Trojans, infostealers, and loaders using Ghidra, x64dbg, Any.Run, and Cuckoo.','Authored custom YARA signatures and SIEM detection use-cases (Splunk, Wazuh) from extracted behavioral IOCs.','Mapped adversary TTPs to MITRE ATT&CK to strengthen phishing and endpoint investigation workflows.'],'Ghidra,x64dbg,YARA,Wazuh,MITRE ATT&CK'],
+['TaskBakeAI & AI Security Workflows','TaskBakeAI • Product Owner','AI_Workflows',['Leading product architecture and outcome-driven AI workflow engineering at TaskBakeAI.','Exploring RAG-based applications and AI-assisted security detection pipelines.'],'Product Ownership,AI Workflows,RAG,Automation'],
+['Enterprise Vulnerability & Threat Research','RSA Security • Graduate Intern','Threat_Research',['Evaluated enterprise endpoint and network events via Splunk and RSA NetWitness to uncover malware-driven anomalies.','Led enterprise-wide vulnerability assessments, risk prioritization, and remediation tracking; awarded <b>Security Rockstar Award (2024)</b>.'],'RSA NetWitness,Burp Suite,Nmap,VAPT,Threat Intel']];
+$('#cards').innerHTML=work.map(([t,r,f,l,g],i)=>`<article class="card sel" data-f="Frame 0${i+1} // ${f}"><div class="n d">0${i+1}</div><h3>${t}</h3><p class="m mut">${r}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${g.split(',').map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('#roles').innerHTML=[[2026,'Product Owner','TaskBakeAI, 2026 – Present'],[2025,'Associate Consultant - Cybersecurity','EY, 2025 – Present'],[2024,'Senior Analyst - Cybersecurity','EY, 2024 – 2025'],[2023,'Graduate Intern','RSA Security, 2023 – 2024'],[2021,'Technical Associate (VAPT)','Industrus Tech, 2021 – 2022'],[2021,'Founder & Project Mentor','Trilogenix, 2021 – Present. 70% of student projects awarded or top-graded.']].map(([y,t,s])=>`<div class="role sel" data-f="Row // ${y}"><b>${y}</b><div><strong>${t}</strong><p class="mut">${s}</p></div></div>`).join('');
+$('#kit').innerHTML=[['SIEM / Logs','Splunk, Microsoft Sentinel, Wazuh, RSA NetWitness, ELK'],['EDR / XDR','Cortex XDR, Defender for Endpoint, CrowdStrike Falcon, Sysmon'],['Detection','MITRE ATT&CK, YARA, Sigma, SPL, KQL'],['Malware / RE','Ghidra, IDA Free, x64dbg, Any.Run, PEStudio, FLOSS'],['SOAR / IR','Cortex XSOAR, Shuffle, TheHive, n8n, ServiceNow'],['VAPT / Cloud','Burp Suite, Metasploit, Wireshark, Zeek, AWS GuardDuty & CloudTrail']].map(([k,v])=>`<div><dt class="m">${k}</dt><dd>${v}</dd></div>`).join('');
+$('#tick').innerHTML=('<span>'+'SPLUNK • CORTEX XDR • MITRE ATT&amp;CK • GHIDRA • YARA • KQL • SENTINEL • WIRESHARK • BURP SUITE • AWS GUARDDUTY •&nbsp;'.repeat(3)+'</span>').repeat(2);
+/* Email copy feedback */
+let copied;
+$('#copy').onclick=async()=>{const ok=$('#ok');try{await navigator.clipboard.writeText('anandhudj2231@gmail.com');ok.textContent='Copied'}catch(e){getSelection().selectAllChildren($('#copy span'));ok.textContent='Selected'}
+clearTimeout(copied);copied=setTimeout(()=>ok.textContent='Copy',2000)};
+
+/* ================= AGENT MOTION ENGINE =================
+   Each agent loops: react -> glide (curved, eased) -> read (dwell) -> next.
+   Sometimes it drag-selects a frame instead. Tune everything in CONFIG.    */
+const CONFIG={
+  targets:'.sel,h1,h2,main h3,main p:not(.photo p),.btn,.big,.tick,footer p,.links>*', // what agents inspect
+  speed:[380,620],     // px per second (per-agent cruising speed)
+  travel:[650,1900],   // min/max ms for one glide
+  dwell:[600,2400],    // ms spent "reading" a target
+  react:[120,700],     // ms of hesitation before moving
+  curve:.18,           // how much paths bow (0 = straight)
+  overshoot:.3,        // chance to slightly pass the target, then correct
+  dragChance:.16,      // chance to drag a selection box over a frame
+  spacing:150,         // preferred px between agents' destinations
+  jitter:2.5,          // px of hand tremor while reading
+  safe:{top:78,bottom:86,side:6} // keeps agents clear of nav and dock
+};
+const AGENTS=[ // name, colour, personal pace (higher = faster)
+  ['SOC_Lead','#FF4D00',.9],['ThreatHunter','#3B82F6',1.2],
+  ['MalwareAnalyst','#10B981',.8],['Recruiter','#F59E0B',1.05]];
+
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const rand=(a,b)=>a+Math.random()*(b-a), between=r=>rand(...r);
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const ease=t=>t*t*t*(t*(6*t-15)+10); // minimum-jerk: how a real hand accelerates
+
+// Make every inspectable element able to show a selection frame
+const targets=[...document.querySelectorAll(CONFIG.targets)];
+targets.forEach(e=>{if(!e.classList.contains('sel')){e.classList.add('sel');e.dataset.f||='Layer // '+e.tagName}});
+
+const agents=AGENTS.map(([name,color,pace],i)=>{
+  const el=document.createElement('div'),box=document.createElement('div');
+  el.className=i>1?'cur extra':'cur';box.className='drag-box';
+  el.style.setProperty('--c',color);box.style.setProperty('--c',color);
+  el.innerHTML='<svg viewBox="0 0 18 20"><path d="M1 1l15 7-7 2-3 8z"/></svg><span>'+name+'</span>';
+  el.setAttribute('aria-hidden','true');box.hidden=true;document.body.append(box,el);
+  return{el,box,pace,i,x:i%2?innerWidth+40:-140,y:i<2?90:innerHeight-100,target:null,state:'react',t:0,dur:350+i*110}});
+
+let shown=true,frame=0,last=0;
+const live=()=>agents.filter(a=>getComputedStyle(a.el).display!=='none');
+
+// Highlight is derived from who is inspecting what, so it can never go stale
+function paint(){const on=new Set(agents.filter(a=>shown&&(a.state==='read'||a.state==='drag')).map(a=>a.target));
+  targets.forEach(e=>e.classList.toggle('on',on.has(e)))}
+
+// The on-screen part of an element (null if too little is visible)
+function area(e){const r=e.getBoundingClientRect(),s=CONFIG.safe;
+  const l=Math.max(r.left,s.side),rt=Math.min(r.right,innerWidth-s.side),
+        t=Math.max(r.top,s.top),b=Math.min(r.bottom,innerHeight-s.bottom);
+  return rt-l>24&&b-t>14?{r,l,t,w:rt-l,h:b-t}:null}
+// A point inside a target, stored as fractions so it follows the element on scroll
+const point=a=>{const v=area(a.target);return v&&{x:v.r.left+v.r.width*a.fx,y:v.r.top+v.r.height*a.fy}};
+
+function pick(a){
+  const taken=agents.filter(o=>o!==a&&o.target);
+  let best=null,score=-1e9;
+  for(const e of targets){
+    if(e===a.target||taken.some(o=>o.target===e))continue;
+    const v=area(e);if(!v)continue;
+    const x=v.l+v.w*rand(.12,.82),y=v.t+v.h*rand(.2,.85);
+    const near=Math.min(CONFIG.spacing*2,...taken.map(o=>Math.hypot(o.x-x,o.y-y)));
+    const s=Math.random()*260+near; // randomness + distance from other agents
+    if(s>score){score=s;best={e,fx:(x-v.r.left)/v.r.width,fy:(y-v.r.top)/v.r.height,v}}
+  }
+  return best}
+
+function glideTo(a,state){ // start a new curved movement
+  a.state=state;a.t=0;a.sx=a.x;a.sy=a.y;
+  const p=point(a)||a, d=Math.hypot(p.x-a.x,p.y-a.y);
+  a.dur=clamp(d/(between(CONFIG.speed)*a.pace)*1000,...CONFIG.travel);
+  a.bow=rand(-1,1)*CONFIG.curve;
+  a.over=state==='glide'&&d>220&&Math.random()<CONFIG.overshoot?rand(.03,.07):0}
+
+function rest(a,dur){a.state='react';a.t=0;a.dur=dur;a.box.hidden=true}
+
+function step(a,dt){
+  a.t+=dt;
+  // Target scrolled away: drop it and look for something in the current section
+  if(a.target&&!area(a.target)){a.target=null;rest(a,between(CONFIG.react))}
+  const k=Math.min(1,a.t/a.dur);
+  if(a.state==='react'){
+    if(k===1){const n=pick(a);
+      if(!n)rest(a,500);
+      else{a.target=n.e;a.fx=n.fx;a.fy=n.fy;
+        a.drag=n.v.w>120&&n.v.h>50&&Math.random()<CONFIG.dragChance&&!agents.some(o=>!o.box.hidden);
+        if(a.drag){a.fx=(n.v.l-n.v.r.left)/n.v.r.width;a.fy=(n.v.t-n.v.r.top)/n.v.r.height}
+        glideTo(a,'glide')}}
+  }else if(a.state==='glide'||a.state==='drag'){
+    const p=point(a);if(!p)return;
+    const e=ease(k),dx=p.x-a.sx,dy=p.y-a.sy,arc=a.state==='drag'?0:Math.sin(Math.PI*e)*a.bow,
+          o=e+Math.sin(Math.PI*k)*k*a.over;
+    a.x=a.sx+dx*o-dy*arc;a.y=a.sy+dy*o+dx*arc;
+    if(a.state==='drag'){const v=area(a.target);
+      Object.assign(a.box.style,{left:v.l+'px',top:v.t+'px',width:Math.max(0,a.x-v.l)+'px',height:Math.max(0,a.y-v.t)+'px'})}
+    if(k===1){
+      if(a.drag){a.drag=false;a.fx+=area(a.target).w/a.target.getBoundingClientRect().width;
+        a.fy+=area(a.target).h/a.target.getBoundingClientRect().height;glideTo(a,'drag');a.box.hidden=false}
+      else{a.state='read';a.t=0;a.dur=between(CONFIG.dwell)/a.pace;a.box.hidden=true}}
+  }else{ // read: hover, drift slowly along the line, tiny tremor
+    const p=point(a);if(!p)return;
+    const j=CONFIG.jitter,s=a.t/1000+a.i*2;
+    a.x=p.x+k*14+Math.sin(s*2.3)*j;a.y=p.y+Math.cos(s*1.7)*j;
+    if(k===1)rest(a,between(CONFIG.react))}
+}
+
+function draw(a){const s=CONFIG.safe; // never let an agent leave the viewport
+  const x=clamp(a.x,s.side,innerWidth-a.el.offsetWidth-s.side),y=clamp(a.y,s.top,innerHeight-s.bottom);
+  a.el.style.transform=`translate3d(${x}px,${y}px,0)`}
+
+function tick(now){const dt=Math.min(50,now-last);last=now;
+  live().forEach(a=>{step(a,dt);draw(a)});paint();frame=requestAnimationFrame(tick)}
+
+// Single switch for running/pausing: toggle button, hidden tab, reduced motion
+function sync(){
+  cancelAnimationFrame(frame);frame=0;
+  const run=shown&&!still.matches;
+  agents.forEach(a=>{a.el.hidden=!run;if(!run){a.target=null;rest(a,300)}});
+  $('#count').textContent=still.matches?'MOTION OFF':shown?live().length+' AGENTS LIVE':'AGENTS HIDDEN';
+  paint();
+  if(run&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick)}}
+$('#agents').onclick=()=>{shown=!shown;sync()};
+document.addEventListener('visibilitychange',sync);
+still.addEventListener('change',sync);
+addEventListener('resize',sync);
+
+// Intro: all agents head for the portrait first
+addEventListener('load',()=>setTimeout(()=>{$('#photo').classList.remove('on');
+  agents.forEach((a,i)=>{a.target=$('#photo');a.fx=i%2?.85:.08;a.fy=i<2?.08:.45;a.drag=false;
+    if(area(a.target))glideTo(a,'glide')});sync()},350));
+
+/* ================= HAND / SELECT TOOL ================= */
+let hand=false,y=null;
+const release=()=>{y=null;document.body.classList.remove('drag')};
+const mode=h=>{hand=h;release();document.body.classList.toggle('hand',h);$('#bh').setAttribute('aria-pressed',h);$('#bp').setAttribute('aria-pressed',!h)};
+$('#bp').onclick=()=>mode(false);$('#bh').onclick=()=>mode(true);
+addEventListener('pointerdown',e=>{if(hand&&e.button===0&&e.pointerType=='mouse'&&!e.target.closest('a,button')){y=e.clientY;document.body.classList.add('drag')}});
+addEventListener('pointermove',e=>{if(y!==null){scrollBy({top:y-e.clientY,behavior:'instant'});y=e.clientY}});
+['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,release));
+</script>
+</body>
+</html>
