@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Portfolio website of Anandhu S, a security engineer in SOC, threat hunting, malware analysis and SOAR. Styled as a live Figma canvas with drifting collaborator cursors, selection boxes and a bottom toolbar.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080808;--card:#111;--line:#1E1E1E;--fg:#fff;--mut:#A3A3A3;--o:#FF4D00;--b:#3B82F6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#080808;--card:#111;--line:#1E1E1E;--fg:#fff;--mut:#A3A3A3;--o:#8FB3D9;--b:#3B82F6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,9 +79,12 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 @media(max-width:900px){.hero,.two,.three{grid-template-columns:1fr}.hero{padding-top:24vw}.pill{display:none}.stats{display:flex;gap:16px;flex-wrap:wrap}.cur.extra{display:none}section{padding:64px 0}}
 @media(max-width:420px){.status,#count{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick>div{animation:none}.sel.on::after{animation:none}.cur,.drag-box{display:none}}
-.logo{flex:none;display:block}.logo img{display:block;height:46px;width:auto;filter:drop-shadow(0 0 6px #ff4d0088);transition:transform .3s}.logo:hover img{transform:scale(1.1)}
-.pl{width:min(36vw,150px);margin:auto;animation:beat 1.4s ease-in-out infinite}
-@keyframes beat{50%{filter:drop-shadow(0 0 18px #ff4d00)}}
+#tint{width:30px;height:30px;flex:none;border:0;padding:0;background:none;cursor:pointer}
+#tint::-webkit-color-swatch-wrapper{padding:3px}#tint::-webkit-color-swatch{border:2px solid #fff;border-radius:50%}#tint::-moz-color-swatch{border:2px solid #fff;border-radius:50%}
+@media(max-width:420px){.dock{gap:2px}.dock button,.dock a{padding:8px}}
+#info{position:fixed;z-index:36;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(300px,92vw);background:#181818;border:1px solid var(--o);border-radius:14px;padding:16px;overflow-wrap:anywhere}
+#info p+p{margin-top:4px}#info p:last-child{font-size:12px}
+@media(max-width:420px){#untint,#agents .m{display:none}}
 /* preloader */
 #pre{position:fixed;inset:0;z-index:100;background:var(--bg) radial-gradient(#222 1px,transparent 1px) 0 0/28px 28px;display:grid;place-content:center;gap:22px;text-align:center;animation:bye 0s 8s forwards;transition:clip-path .9s cubic-bezier(.8,0,.15,1);clip-path:inset(0)}
 #pre.out{clip-path:inset(0 0 100% 0)}
@@ -92,7 +95,7 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 .bot{position:absolute;left:0;top:0;font:700 11px/1.8 Inter,sans-serif;background:var(--c);color:#000;border-radius:0 99px 99px 99px;padding:0 9px;z-index:2}
 #log{min-height:1.6em}#bar{height:3px;background:var(--line)}#bar b{display:block;height:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
 /* canvas spotlight + portrait depth */
-#glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#ff4d0066 1px,transparent 1.5px) 0 0/28px 28px;-webkit-mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent);mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent)}
+#glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(color-mix(in srgb,var(--o) 40%,transparent) 1px,transparent 1.5px) 0 0/28px 28px;-webkit-mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent);mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent)}
 #photo{transition:transform .25s ease-out,outline-color .15s}
 .mark i{display:inline-block;font-style:normal;animation:rise .9s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--n)*60ms)}
 .go .mark i{animation-name:rise}body:not(.go) .mark i{opacity:0;animation:none}
@@ -101,12 +104,12 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<div id="pre" role="status" aria-label="Loading portfolio"><img class="pl" src="assets/logo.png" alt=""><div class="m mut">Agents are preparing the canvas</div>
+<div id="pre" role="status" aria-label="Loading portfolio"><div class="m mut">Agents are preparing the canvas</div>
 <div id="frame" class="d" aria-hidden="true"></div><div id="bar"><b></b></div>
 <div class="m"><span id="pct" class="o">0%</span> <span id="log"></span></div><button class="btn" id="skip">SKIP</button></div>
 <noscript><style>#pre{display:none}.mark i{opacity:1!important}</style></noscript>
 <div id="glow" aria-hidden="true"></div>
-<nav><div class="w"><a href="#home" class="logo" aria-label="Home"><img src="assets/logo.png" alt="AS logo"></a>
+<nav><div class="w"><a href="#home" class="mono d" aria-label="Home">AS</a>
 <div class="pill"><a href="#home">Home</a><a href="#work">Work</a><a href="#arsenal">Arsenal</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div class="m status">Open to global roles</div></div></nav>
 
@@ -160,9 +163,12 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 <div style="position:relative;min-height:300px;align-self:center"><h2 style="padding-top:70px"><span>Ship it</span><span class="o">For real.</span></h2></div>
 </div></footer>
 
+<div id="info" role="status" hidden><p class="m o">Your session</p><p class="m mut">Browser</p><p id="ub"></p><p class="m mut">Approximate location</p><p id="loc"></p><p class="mut">Shown only to you. Not saved.</p></div>
 <div class="dock" role="toolbar" aria-label="Canvas tools">
 <button id="bp" aria-pressed="true">↖ Select</button><button id="bh" aria-pressed="false">✋ Hand</button>
 <button id="agents" title="Show or hide cursors"><span style="color:#10B981">●</span> <span id="count">4 AGENTS LIVE</span><span class="m"> ⇄</span></button>
+<input type="color" id="tint" value="#8fb3d9" aria-label="Accent colour" title="Accent colour"><button id="untint" aria-label="Reset colour" title="Reset colour">↺</button>
+<button id="who" aria-label="Show my browser and location" title="My browser and location" aria-expanded="false" aria-controls="info">ⓘ</button>
 <a href="#contact">HIRE / CONTACT</a></div>
 
 <script>
@@ -185,6 +191,39 @@ let copied;
 $('#copy').onclick=async()=>{const ok=$('#ok');try{await navigator.clipboard.writeText('anandhudj2231@gmail.com');ok.textContent='Copied'}catch(e){getSelection().selectAllChildren($('#copy span'));ok.textContent='Selected'}
 clearTimeout(copied);copied=setTimeout(()=>ok.textContent='Copy',2000)};
 
+/* ============ ACCENT COLOUR PICKER ============ */
+const DEFAULT_ACCENT='#8fb3d9';
+// Lightens very dark picks so text stays readable on the black canvas
+function accent(hex){let c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+  const lum=c=>c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  while(lum(c)<.2)c=c.map(v=>Math.round(v+(255-v)*.1));
+  document.documentElement.style.setProperty('--o','#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''))}
+function setAccent(hex,save){accent(hex);$('#tint').value=hex;if(save)try{localStorage.setItem('accent-v2',hex)}catch(e){}}
+let saved;try{saved=localStorage.getItem('accent-v2')}catch(e){}
+setAccent(/^#[0-9a-f]{6}$/i.test(saved)?saved:DEFAULT_ACCENT);
+$('#tint').oninput=e=>setAccent(e.target.value,true);
+$('#untint').onclick=()=>setAccent(DEFAULT_ACCENT,true);
+
+/* ============ VISITOR INFO: browser + approximate location ============ */
+// Looked up only on click; nothing is stored or logged by this page
+const GEO_SERVICES=['https://get.geojs.io/v1/ip/geo.json','https://ipwho.is/']; // tried in order
+function browserName(){const u=navigator.userAgent;
+  const b=navigator.brave?'Brave':[['Edge',/Edg(A|iOS)?\//],['Opera',/OPR\//],['Samsung Internet',/SamsungBrowser/],['Firefox',/Firefox|FxiOS/],['Chrome',/Chrome|CriOS/],['Safari',/Safari/]].find(x=>x[1].test(u))?.[0]||'Unknown';
+  const os=[['Android',/Android/],['iOS',/iPhone|iPad/],['Windows',/Windows/],['macOS',/Mac OS/],['Linux',/Linux/]].find(x=>x[1].test(u))?.[0]||'Unknown OS';
+  return b+' on '+os}
+// Approximate city from the network address: no permission prompt, IP is never shown
+async function place(){for(const url of GEO_SERVICES){const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+  try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});const d=r.ok&&await r.json();
+    const s=d&&d.success!==false&&[...new Set([d.city,d.region,d.country].filter(Boolean))].join(', ');
+    if(s)return s}catch(e){}finally{clearTimeout(t)}}return null}
+const card=$('#info'),btn=$('#who');
+const closeInfo=()=>{card.hidden=true;btn.setAttribute('aria-expanded',false)};
+btn.onclick=async()=>{if(!card.hidden)return closeInfo();card.hidden=false;btn.setAttribute('aria-expanded',true);
+  $('#ub').textContent=browserName();$('#loc').textContent='Looking up…';
+  $('#loc').textContent=await place()||'Unavailable (blocked or offline)'};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+addEventListener('pointerdown',e=>{if(!e.target.closest('#info,#who'))closeInfo()});
+
 /* ================= AGENT MOTION ENGINE =================
    Each agent loops: react -> glide (curved, eased) -> read (dwell) -> next.
    Sometimes it drag-selects a frame instead. Tune everything in CONFIG.    */
@@ -202,7 +241,7 @@ const CONFIG={
   safe:{top:78,bottom:86,side:6} // keeps agents clear of nav and dock
 };
 const AGENTS=[ // name, colour, personal pace (higher = faster)
-  ['SOC_Lead','#FF4D00',.9],['ThreatHunter','#3B82F6',1.2],
+  ['SOC_Lead','var(--o)',.9],['ThreatHunter','#3B82F6',1.2],
   ['MalwareAnalyst','#10B981',.8],['Recruiter','#F59E0B',1.05]];
 
 const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -325,7 +364,7 @@ addEventListener('pointermove',e=>{if(y!==null){scrollBy({top:y-e.clientY,behavi
 
 /* ============ PRELOADER: agents assemble the name ============ */
 const LOAD={ms:2800, // total preloader time
-  steps:[['SOC_Lead','#FF4D00','triaging alerts'],['ThreatHunter','#3B82F6','hunting IOCs'],['MalwareAnalyst','#10B981','unpacking payloads'],['Recruiter','#F59E0B','opening the canvas']]};
+  steps:[['SOC_Lead','var(--o)','triaging alerts'],['ThreatHunter','#3B82F6','hunting IOCs'],['MalwareAnalyst','#10B981','unpacking payloads'],['Recruiter','#F59E0B','opening the canvas']]};
 (()=>{const pre=$('#pre'),fr=$('#frame');let done=false;
 const finish=()=>{if(done)return;done=true;pre.classList.add('out');document.body.classList.add('go');
   dispatchEvent(new Event('ready'));setTimeout(()=>pre.remove(),950)};
