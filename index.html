@@ -77,15 +77,36 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 @media(max-width:900px){.hero,.two,.three{grid-template-columns:1fr}.hero{padding-top:24vw}.pill{display:none}.stats{display:flex;gap:16px;flex-wrap:wrap}.cur.extra{display:none}section{padding:64px 0}}
 @media(max-width:420px){.status,#count{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick>div{animation:none}.sel.on::after{animation:none}.cur,.drag-box{display:none}}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg) radial-gradient(#222 1px,transparent 1px) 0 0/28px 28px;display:grid;place-content:center;gap:22px;text-align:center;animation:bye 0s 8s forwards;transition:clip-path .9s cubic-bezier(.8,0,.15,1);clip-path:inset(0)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+@keyframes bye{to{visibility:hidden}}
+#frame{position:relative;border:1px solid var(--b);padding:18px 26px;font-size:clamp(44px,11vw,120px);width:min(86vw,640px);white-space:nowrap}
+#frame i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.5em) rotate(8deg);transition:.45s cubic-bezier(.2,1.6,.4,1)}
+#frame i.in{opacity:1;transform:none}
+.bot{position:absolute;left:0;top:0;font:700 11px/1.8 Inter,sans-serif;background:var(--c);color:#000;border-radius:0 99px 99px 99px;padding:0 9px;z-index:2}
+#log{min-height:1.6em}#bar{height:3px;background:var(--line)}#bar b{display:block;height:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
+/* canvas spotlight + portrait depth */
+#glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#ff4d0066 1px,transparent 1.5px) 0 0/28px 28px;-webkit-mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent);mask:radial-gradient(240px at var(--mx,50%) var(--my,40%),#000,transparent)}
+#photo{transition:transform .25s ease-out,outline-color .15s}
+.mark i{display:inline-block;font-style:normal;animation:rise .9s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--n)*60ms)}
+.go .mark i{animation-name:rise}body:not(.go) .mark i{opacity:0;animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(40%) scaleY(1.5)}}
+@media(prefers-reduced-motion:reduce){#pre,#glow{display:none}body:not(.go) .mark i{opacity:1}}
 </style>
 </head>
 <body>
+<div id="pre" role="status" aria-label="Loading portfolio"><div class="m mut">Agents are preparing the canvas</div>
+<div id="frame" class="d" aria-hidden="true"></div><div id="bar"><b></b></div>
+<div class="m"><span id="pct" class="o">0%</span> <span id="log"></span></div><button class="btn" id="skip">SKIP</button></div>
+<noscript><style>#pre{display:none}.mark i{opacity:1!important}</style></noscript>
+<div id="glow" aria-hidden="true"></div>
 <nav><div class="w"><a href="#home" class="mono d" aria-label="Home">AS</a>
 <div class="pill"><a href="#home">Home</a><a href="#work">Work</a><a href="#arsenal">Arsenal</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div class="m status">Open to global roles</div></div></nav>
 
 <main>
-<section id="home"><div class="mark d" aria-hidden="true">SECURITY</div>
+<section id="home"><div class="mark d" aria-hidden="true"><i style="--n:0">S</i><i style="--n:1">E</i><i style="--n:2">C</i><i style="--n:3">U</i><i style="--n:4">R</i><i style="--n:5">I</i><i style="--n:6">T</i><i style="--n:7">Y</i></div>
 <div class="w hero">
 <div><p style="font:italic 24px Georgia,serif">Hello, I’m</p><h1>Anandhu S.</h1>
 <h3 class="sub o">Security Engineer &amp; Threat Hunter</h3>
@@ -128,6 +149,7 @@ footer{padding:96px 0 130px;border-top:1px solid var(--line)}
 <div><p class="m o">Contact</p><h2><span>Let’s work</span><span class="o">Together.</span></h2><p style="margin:20px 0">Open to detection engineering, threat research, and security engineering roles at product companies and global startups.</p><a class="btn p" href="mailto:anandhudj2231@gmail.com">EMAIL ME →</a></div>
 <div class="links" style="align-self:center">
 <button id="copy"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>anandhudj2231@gmail.com</span><span class="m o" id="ok" aria-live="polite">Copy</span></button>
+<a href="tel:+917907875131"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c-9 2-18-7-16-16z"/></svg>+91 7907875131</a>
 <a href="https://www.linkedin.com/in/anandhu-s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 10v7M8 7v.5M12 17v-7m0 3c1-4 5-4 5 0v4"/></svg>linkedin.com/in/anandhu-s</a>
 <a href="https://taskbakeai.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg>taskbakeai.com</a></div>
 <div style="position:relative;min-height:300px;align-self:center"><h2 style="padding-top:70px"><span>Ship it</span><span class="o">For real.</span></h2></div>
@@ -283,9 +305,9 @@ still.addEventListener('change',sync);
 addEventListener('resize',sync);
 
 // Intro: all agents head for the portrait first
-addEventListener('load',()=>setTimeout(()=>{$('#photo').classList.remove('on');
+addEventListener('ready',()=>setTimeout(()=>{$('#photo').classList.remove('on');
   agents.forEach((a,i)=>{a.target=$('#photo');a.fx=i%2?.85:.08;a.fy=i<2?.08:.45;a.drag=false;
-    if(area(a.target))glideTo(a,'glide')});sync()},350));
+    if(area(a.target))glideTo(a,'glide')});sync()},350),{once:true});
 
 /* ================= HAND / SELECT TOOL ================= */
 let hand=false,y=null;
@@ -295,6 +317,42 @@ $('#bp').onclick=()=>mode(false);$('#bh').onclick=()=>mode(true);
 addEventListener('pointerdown',e=>{if(hand&&e.button===0&&e.pointerType=='mouse'&&!e.target.closest('a,button')){y=e.clientY;document.body.classList.add('drag')}});
 addEventListener('pointermove',e=>{if(y!==null){scrollBy({top:y-e.clientY,behavior:'instant'});y=e.clientY}});
 ['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,release));
+
+/* ============ PRELOADER: agents assemble the name ============ */
+const LOAD={ms:2800, // total preloader time
+  steps:[['SOC_Lead','#FF4D00','triaging alerts'],['ThreatHunter','#3B82F6','hunting IOCs'],['MalwareAnalyst','#10B981','unpacking payloads'],['Recruiter','#F59E0B','opening the canvas']]};
+(()=>{const pre=$('#pre'),fr=$('#frame');let done=false;
+const finish=()=>{if(done)return;done=true;pre.classList.add('out');document.body.classList.add('go');
+  dispatchEvent(new Event('ready'));setTimeout(()=>pre.remove(),950)};
+if(still.matches){finish();return}
+const letters=[...'ANANDHU S.'].map(c=>{const i=document.createElement('i');i.textContent=c===' '?'\u00a0':c;fr.append(i);return i});
+const bots=LOAD.steps.map(([n,c],k)=>{const b=document.createElement('span');b.className='bot';b.style.setProperty('--c',c);b.textContent=n;fr.append(b);
+  b.animate([{transform:`translate(${k%2?'90vw':'-60vw'},${k<2?-200:240}px)`},{transform:`translate(${k*23}cqw,0)`}],{duration:1});return b});
+$('#skip').onclick=finish;
+const start=performance.now();
+(function run(now){if(done)return;const p=Math.min(1,Math.max(0,now-start)/LOAD.ms);
+  $('#pct').textContent=Math.round(p*100)+'%';$('#bar b').style.transform=`scaleX(${p})`;
+  $('#log').textContent=p<1?LOAD.steps[Math.min(3,p*4|0)][2]:'ready';
+  const n=Math.floor(p*1.15*letters.length);letters.forEach((l,i)=>l.classList.toggle('in',i<n));
+  // each agent orbits its stretch of the frame, then converges on the newest letter
+  const w=fr.clientWidth,ht=fr.clientHeight;
+  bots.forEach((b,k)=>{const e=1-Math.pow(1-Math.min(1,p*2.2),3),t=now/420+k*1.7;
+    const x=(w-90)*(k/3)+Math.sin(t)*26,y=(k%2?ht-6:-14)+Math.cos(t*1.3)*10;
+    b.style.transform=`translate(${x+(1-e)*(k%2?700:-700)}px,${y+(1-e)*(k<2?-260:260)}px)`});
+  p<1?requestAnimationFrame(run):setTimeout(finish,350)})(start);
+setTimeout(finish,6000)})();
+
+/* ============ DECODE: section headlines deobfuscate on arrival ============ */
+const GLYPHS='ABCDEFGHKNPRSTUVXYZ0123456789#%/';
+const decode=el=>{const text=el.textContent;el.style.height=el.offsetHeight+'px';el.style.overflow='hidden';let f=0;
+  const id=setInterval(()=>{f+=.6;el.textContent=[...text].map((c,i)=>i<f||c===' '?c:GLYPHS[Math.random()*GLYPHS.length|0]).join('');
+    if(f>=text.length){clearInterval(id);el.textContent=text;el.style.height=el.style.overflow=''}},32)};
+if(!still.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);[...e.target.children].forEach(decode)}}),{threshold:.6});
+  document.querySelectorAll('h2').forEach(h=>{h.setAttribute('aria-label',h.innerText.replace(/\n/g,' '));io.observe(h)})}
+
+/* ============ SPOTLIGHT + portrait tilt follow the pointer ============ */
+addEventListener('pointermove',e=>{if(still.matches)return;const s=document.documentElement.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px');
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#photo').style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*6}deg)`});
 </script>
 </body>
 </html>
